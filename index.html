@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mounir Djebassi - Scientific Software Engineer &amp; Independent Researcher</title>
-  <meta name="description" content="Mathematical Modeling, Numerical Simulations, Fluid Dynamics, Computational Biophysics, Econometrics &amp; AI Security (Lyna-Legacy, DLMC, EDPZ, MORPHEUS, DAMP, KAMAR).">
+  <meta name="description" content="Mounir Djebassi - Scientific Software Engineer &amp; Independent Researcher at INAS. Mathematical modeling, numerical simulations, fluid dynamics, biophysics, econometrics and AI security.">
   <link rel="canonical" href="https://djebassimounir-dev.github.io/">
   <script type="application/ld+json">
   {
@@ -17,7 +17,7 @@
         "jobTitle": "Scientific Software Engineer & Independent Researcher",
         "affiliation": {
           "@type": "Organization",
-          "name": "INAS-network"
+          "name": "International Network of Algerian Scientists (INAS)"
         },
         "url": "https://djebassimounir-dev.github.io/",
         "sameAs": [
@@ -38,6 +38,7 @@
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
       --badge-bg: #1e293b;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,10 +57,11 @@
       padding: 36px;
       margin-bottom: 28px;
     }
-    h1 { font-size: 2.2rem; font-weight: 700; color: #ffffff; }
+    h1 { font-size: 2.2rem; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; }
     .subtitle { font-size: 1.1rem; color: var(--accent); font-weight: 500; margin-top: 6px; }
+    .location { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
     .bio { margin-top: 16px; color: #cbd5e1; font-size: 0.98rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .btn {
       display: inline-block;
       padding: 8px 16px;
@@ -70,32 +72,59 @@
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
+      transition: all 0.2s;
     }
     .btn:hover { background: var(--accent); color: #0b1120; }
     h2 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: #ffffff;
-      margin: 28px 0 14px;
+      margin: 30px 0 16px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.05rem; color: var(--accent); margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
     .pub-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .pub-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .pub-meta { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
-    .pub-meta a { color: var(--accent); text-decoration: none; }
+    .pub-title { font-weight: 600; color: #f8fafc; font-size: 0.98rem; }
+    .pub-meta { font-size: 0.85rem; color: var(--muted); }
+    .pub-meta a { color: var(--accent); text-decoration: none; font-weight: 500; }
     .pub-meta a:hover { text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      background: var(--badge-bg);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      border: 1px solid #334155;
+    }
     footer {
-      margin-top: 40px;
+      margin-top: 44px;
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border);
-      padding-top: 18px;
+      padding-top: 20px;
     }
   </style>
 </head>
@@ -103,49 +132,91 @@
   <div class="container">
     <header>
       <h1>Mounir Djebassi</h1>
-      <div class="subtitle">Scientific Software Engineer &amp; Independent Researcher @INAS-network</div>
+      <div class="subtitle">Scientific Software Engineer &amp; Independent Researcher @ INAS</div>
+      <div class="location">Constantine, Algeria &bull; ORCID: 0009-0009-6871-7693 &bull; 45+ Open-Science Releases</div>
       <p class="bio">
-        <strong>Research Domains:</strong> Mathematical Modeling, Numerical Simulations, Fluid Dynamics, Computational Biophysics, Econometrics &amp; AI Security (Lyna-Legacy, DLMC, EDPZ, MORPHEUS, DAMP, KAMAR).
+        Founder of the <strong>Lyna Project (Lyna-Legacy Ecosystem)</strong>. Specializing in mathematical modeling, high-throughput numerical simulations, regularized fluid dynamics, computational biophysics, frozen-protocol econometrics, and zero-trust AI security architectures.
       </p>
       <div class="links">
-        <a class="btn" href="https://orcid.org/0009-0009-6871-7693" target="_blank" rel="noopener noreferrer">ORCID: 0009-0009-6871-7693</a>
+        <a class="btn" href="https://orcid.org/0009-0009-6871-7693" target="_blank" rel="noopener noreferrer">ORCID Profile</a>
         <a class="btn" href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         <a class="btn" href="https://github.com/djebassimounir-dev" target="_blank" rel="noopener noreferrer">GitHub (djebassimounir-dev)</a>
         <a class="btn" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0009-0009-6871-7693" target="_blank" rel="noopener noreferrer">Zenodo Archive</a>
+        <a class="btn" href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0009-0009-6871-7693" target="_blank" rel="noopener noreferrer">Zenodo Archive (45+ DOIs)</a>
       </div>
     </header>
 
-    <h2>Selected Preprints &amp; Open-Science Archives (2026)</h2>
+    <h2>Core Research &amp; Engineering Pillars</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Astrophysics &amp; Fluid Dynamics</h3>
+        <p>DLMC, Vortex T, Solar Morveu, EDPZ v3, Lynacore, Lyna-Torsion, UOEE-KAMAR, Baryonic Valve, RRNS &amp; RRVF Navier-Stokes audits.</p>
+      </div>
+      <div class="card">
+        <h3>2. Multi-Messenger Telemetry</h3>
+        <p>LYNA MAXI Platform: real-time ingestion pipelines for NASA GCN, MAXI GSC, Swift BAT, Einstein Probe WXT, IGWN &amp; IceCube.</p>
+      </div>
+      <div class="card">
+        <h3>3. Computational Biophysics</h3>
+        <p>MORPHEUS-HD &amp; DLMC v4.3 anisotropic 2D reaction-diffusion modeling for precision Pre-IND translation in Huntington's disease.</p>
+      </div>
+      <div class="card">
+        <h3>4. Quantitative Econometrics</h3>
+        <p>DAMP Model &amp; FrozenKit v0.1.0 SHA-256 cryptographic protocol-freezing and detectability certificates on SEC EDGAR &amp; FRED data.</p>
+      </div>
+      <div class="card">
+        <h3>5. AI Security &amp; Formal Proof</h3>
+        <p>KAMAR-META-AGENT evidence-aware audit layer, KAMAR-CORE-Enterprise offline AES-256-GCM vault, and formal verification in Lean 4 &amp; Coq.</p>
+      </div>
+      <div class="card">
+        <h3>6. Optical Data Storage</h3>
+        <p>CCK-Optique polarization- and phase-based multilevel symbol encoding models for transparent fused-silica storage media.</p>
+      </div>
+    </div>
+
+    <h2>Selected Preprints &amp; Software Releases (2026)</h2>
     <ul class="pub-list">
       <li class="pub-item">
-        <strong>DAMP Model (Econometrics)</strong>
-        <div class="pub-meta"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7753979" target="_blank" rel="noopener noreferrer">SSRN 7753979</a> | <a href="https://doi.org/10.5281/zenodo.24514770" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24514770</a></div>
+        <div class="pub-title">A Frozen-Protocol Out-of-Sample Test of the DAMP Model on U.S. Manufacturing Firms (2009-2024)</div>
+        <div class="pub-meta">Econometrics &amp; Reproducible Science &bull; <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7753979" target="_blank" rel="noopener noreferrer">SSRN 7753979</a> &bull; <a href="https://doi.org/10.5281/zenodo.24514770" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24514770</a></div>
       </li>
       <li class="pub-item">
-        <strong>CCK-Optique (Optical Storage)</strong>
-        <div class="pub-meta"><a href="https://doi.org/10.5281/zenodo.24851672" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24851672</a></div>
+        <div class="pub-title">CCK-Optique: An Exploratory Polarization-State Model and Feasibility Proposal for Glass Storage</div>
+        <div class="pub-meta">Optical Information Storage &bull; <a href="https://doi.org/10.5281/zenodo.24851672" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24851672</a></div>
       </li>
       <li class="pub-item">
-        <strong>KAMAR-META-AGENT (AI Audit)</strong>
-        <div class="pub-meta"><a href="https://doi.org/10.5281/zenodo.24288468" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24288468</a></div>
+        <div class="pub-title">KAMAR-META-AGENT: Evidence-Aware AI Audit Framework &amp; KAMAR-CORE Enterprise</div>
+        <div class="pub-meta">AI Security &amp; Cryptography &bull; <a href="https://doi.org/10.5281/zenodo.24288468" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24288468</a></div>
       </li>
       <li class="pub-item">
-        <strong>DLMC v4.3 &amp; MORPHEUS-HD (Biophysics)</strong>
-        <div class="pub-meta"><a href="https://doi.org/10.5281/zenodo.23607241" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.23607241</a></div>
+        <div class="pub-title">The DLMC v4.3 &amp; MORPHEUS-HD Master Framework for Huntington's Disease</div>
+        <div class="pub-meta">Computational Biophysics &bull; <a href="https://doi.org/10.5281/zenodo.23607241" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.23607241</a></div>
       </li>
       <li class="pub-item">
-        <strong>RRNS &amp; RRVF (Navier-Stokes &amp; Fluid Dynamics)</strong>
-        <div class="pub-meta"><a href="https://doi.org/10.5281/zenodo.23907688" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.23907688</a> | <a href="https://doi.org/10.5281/zenodo.23903381" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.23903381</a></div>
+        <div class="pub-title">Rapid Rotation and Cubic Damping in Navier-Stokes Equations (RRNS) &amp; RRVF Model</div>
+        <div class="pub-meta">Nonlinear PDE &amp; Fluid Dynamics &bull; <a href="https://doi.org/10.5281/zenodo.23907688" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.23907688</a> &bull; <a href="https://doi.org/10.5281/zenodo.23903381" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.23903381</a></div>
       </li>
       <li class="pub-item">
-        <strong>Unified Torsional Fluid Dynamics Ecosystem</strong>
-        <div class="pub-meta"><a href="https://doi.org/10.5281/zenodo.19508893" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.19508893</a></div>
+        <div class="pub-title">Project Lyna Legacy: Unified Torsional Fluid Dynamics Ecosystem (Master Archive)</div>
+        <div class="pub-meta">Astrophysics &amp; Mathematical Modeling &bull; <a href="https://doi.org/10.5281/zenodo.18958148" target="_blank" rel="noopener noreferrer">Concept DOI: 10.5281/zenodo.18958148</a></div>
       </li>
     </ul>
 
+    <h2>Technical Stack</h2>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">NumPy / SciPy / pandas</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">Lean 4 &amp; Coq</span>
+      <span class="tag">SageMath</span>
+      <span class="tag">Jupyter &amp; LaTeX</span>
+      <span class="tag">SHA-256 / Ed25519 / AES-256-GCM</span>
+      <span class="tag">NASA GCN / MAST / SPARC / Gaia</span>
+      <span class="tag">SEC EDGAR / FRED</span>
+    </div>
+
     <footer>
-      &copy; 2026 Mounir Djebassi &bull; @INAS-network
+      &copy; 2026 Mounir Djebassi &bull; International Network of Algerian Scientists (INAS) &bull; Open Science &amp; Reproducible Research
     </footer>
   </div>
 </body>
