@@ -1,0 +1,85 @@
+name: GitHub Pages Audit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait briefly for GitHub Pages propagation
+        run: sleep 20
+
+      - name: Audit live site HTML, metadata, and external links
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          URL="https://djebassimounir-dev.github.io/"
+          TMP_HTML="/tmp/pages_audit.html"
+          TMP_HDR="/tmp/pages_audit.hdr"
+
+          echo "=== 1. GIT & LOCAL CHECK ==="
+          test -f index.html
+          LOCAL_SHA=$(sha256sum index.html | awk '{print toupper($1)}')
+          echo "Local SHA256 : $LOCAL_SHA"
+
+          echo "=== 2. FETCH LIVE PAGE ==="
+          HTTP_CODE=$(curl -s -L -D "$TMP_HDR" -o "$TMP_HTML" -w "%{http_code}" --max-time 20 "$URL")
+          echo "HTTP status  : $HTTP_CODE"
+          test "$HTTP_CODE" -eq 200
+          grep -iE "^(HTTP/|last-modified:|etag:|cache-control:|age:|x-github-edge-region:|x-github-request-id:)" "$TMP_HDR" || true
+
+          REMOTE_SHA=$(sha256sum "$TMP_HTML" | awk '{print toupper($1)}')
+          echo "Remote SHA256: $REMOTE_SHA"
+          if [ "$LOCAL_SHA" != "$REMOTE_SHA" ]; then
+            echo "WARNING: SHA256 mismatch (CDN or Pages build may still be propagating)."
+          fi
+
+          echo "=== 3. HTML / JSON-LD / 404 CHECKS ==="
+          SCRIPT_COUNT=$(grep -oiE '<script\b' "$TMP_HTML" | wc -l | tr -d ' ')
+          echo "Scripts count : $SCRIPT_COUNT"
+          test "$SCRIPT_COUNT" -eq 1
+
+          grep -q '"@context"[[:space:]]*:[[:space:]]*"https://schema.org"' "$TMP_HTML"
+          grep -q '0009-0009-6871-7693' "$TMP_HTML"
+
+          NOT_FOUND_COUNT=$(grep -oiE '404|page not found|file not found' "$TMP_HTML" | wc -l | tr -d ' ')
+          echo "404 matches   : $NOT_FOUND_COUNT"
+          test "$NOT_FOUND_COUNT" -eq 0
+
+          grep -qE 'zenodo\.24514770.*WAF-protected' "$TMP_HTML"
+          echo "DAMP mirror OK: true"
+
+          echo "=== 4. LINKS AUDIT ==="
+          mapfile -t LINKS < <(
+            grep -oE '(href|src)=["'\'']https?://[^"'\''#]+' "$TMP_HTML" \
+              | sed -E 's/^(href|src)=["'\'']//I' \
+              | sort -u
+          )
+
+          FAILURES=0
+          for link in "${LINKS[@]}"; do
+            CODE=$(curl -L -s -o /dev/null -w "%{http_code}" --max-time 15 -A "Mozilla/5.0" "$link" || true)
+            if [ "$CODE" -eq 200 ]; then
+              printf "%-12s %s -> %s\n" "OK" "$CODE" "$link"
+            elif [[ "$link" == *"ssrn.com"* && "$CODE" -eq 403 ]]; then
+              printf "%-12s %s -> %s\n" "WAF_EXPECTED" "$CODE" "$link"
+            else
+              printf "%-12s %s -> %s\n" "FAIL" "$CODE" "$link"
+              FAILURES=$((FAILURES + 1))
+            fi
+          done
+
+          echo "Failures count: $FAILURES"
+          test "$FAILURES" -eq 0
